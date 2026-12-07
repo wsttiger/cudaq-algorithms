@@ -13,6 +13,7 @@ registers**.
 | look up / a classical non-negative integer table into an output register, `|k>|y> -> |k>|y XOR data[k]>` | `cudaq_algorithms.primitives.QROM` | quantum operation; host construction + flat device kernel | none; caller-owned `address`, `ladder`, `output` views | [QROM](primitives-qrom.md) |
 | add, subtract, or compare / unsigned integers held in little-endian registers, in place | `add_register`, `subtract_register`, `add_constant`, `subtract_constant`, `cmp_ge_constant`, `cmp_ge_register`, `cmp_gt_register`, `qft`, `iqft`, `phase_add_constant`, `add_constant_qft`, `subtract_constant_qft`, `cmp_ge_constant_qft_shift`, `cmp_ge_constant_qft_shift_adj` | quantum operation; `@cudaq.kernel` device kernels called inside a caller kernel | none; caller-owned pairwise-disjoint views | [integer arithmetic](primitives-arithmetic.md) |
 | prepare / an index register whose amplitude magnitudes squared equal `w / lambda` (coherent alias sampling, with entangled garbage) | `cudaq_algorithms.primitives.AliasSamplingPrepare` | quantum operation; host preprocessing + composed device kernels | none; caller-owned `index`, `garbage` views; not a `BlockEncoding` member | [alias-sampling PREPARE](primitives-alias-sampling.md) |
+| apply / a quantum-word-selected phase through reusable Fourier-resource arithmetic | `cudaq_algorithms.primitives.PhaseGradient` | quantum operation; host factory + coherent device kernels | prepared resource; disjoint caller-owned word/target/scratch | [phase-gradient arithmetic](primitives-phase-gradient.md) |
 
 Every primitive is strictly unitary: no mid-circuit measurement, no
 measurement-based ancilla uncomputation, and a hand-written inverse wherever
@@ -22,6 +23,10 @@ them. Clean ancillas (`ladder`, `work`, `carry`) are `|0>` on entry and are
 returned to `|0>`. All registers are little-endian: qubit 0 of a view is the
 least-significant bit, matching the package-wide
 [ordering convention](../conventions/ordering.md).
+
+`PhaseGradient` additionally owns no registers: callers prepare its reusable
+resource and provide clean scratch. It restores the resource on its promised
+prepared state; resource preparation and rotation synthesis have separate costs.
 
 Resource facts are **exact logical Toffoli counts** of the emitted circuit:
 `toffoli_count` on `UnaryIterationKernels`, `QROM`, and

@@ -653,6 +653,15 @@
         "cudaq_algorithms.primitives.AliasSamplingPrepare"
       ],
       "behavioral_evals": []
+    },
+    {
+      "id": "primitives-phase-gradient",
+      "family": "primitives",
+      "record": "references/primitives/primitives-phase-gradient.md",
+      "symbols": [
+        "cudaq_algorithms.primitives.PhaseGradient"
+      ],
+      "behavioral_evals": []
     }
   ],
   "support_records": [

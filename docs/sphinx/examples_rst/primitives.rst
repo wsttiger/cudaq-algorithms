@@ -4,6 +4,23 @@ Circuit primitive examples
 These standalone examples use public APIs and fail if an independent
 numerical reference or workspace check disagrees with the circuit.
 
+Reusable phase-gradient arithmetic
+----------------------------------
+
+Load an angle word from QROM, apply two variable phases with one prepared
+resource, and reverse the lookup. The example includes zero, positive and
+negative-modulo-a-turn words plus padding. A full-state comparison checks
+relative phases and restoration of the word, gradient and scratch.
+
+.. seealso::
+
+   :ref:`guide/primitives:Catalytic phases from quantum words` for the
+   resource promise, inverse, register geometry and separate cost budgets.
+
+.. literalinclude:: ../examples/python/phase_gradient.py
+   :language: python
+   :start-after: [Begin Documentation]
+
 Coherent QROM lookup
 --------------------
 

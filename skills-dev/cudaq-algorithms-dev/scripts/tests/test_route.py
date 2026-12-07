@@ -85,6 +85,17 @@ def test_every_table_record_exists():
     assert missing == []
 
 
+@pytest.mark.parametrize("prompt", [
+    "Use PhaseGradient to apply a phase from a coherent quantum word.",
+    "Prepare a phase-gradient resource and reuse it after QROM lookup.",
+    "Use phase gradient arithmetic with a catalytic Fourier state.",
+])
+def test_phase_gradient_routes_to_its_primitive_contract(prompt):
+    records = router.route(prompt)
+    assert records[0] == "primitives/primitives.md"
+    assert "primitives/primitives-phase-gradient.md" in records
+
+
 @pytest.mark.parametrize("prompt,excluded", [
     ("How do I use the controlled walk step kernel of a block encoding in "
      "my own kernel?", "state-preparation/state-preparation.md"),

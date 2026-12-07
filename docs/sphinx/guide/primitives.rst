@@ -4,6 +4,74 @@ Coherent circuit primitives
 These building blocks compose inside CUDA-Q kernels. The runnable examples
 compare their complete outputs with independent classical references.
 
+Catalytic phases from quantum words
+-----------------------------------
+
+:class:`~cudaq_algorithms.primitives.PhaseGradient` applies a phase selected
+by a quantum binary word using modular addition into a reusable resource.
+It can consume coherently loaded table values without measuring them or
+synthesizing a separate arbitrary rotation on the target for every word bit.
+
+For b-bit words, prepare the caller-owned resource
+
+.. math::
+
+   |G_b\rangle = 2^{-b/2}\sum_{j=0}^{2^b-1}e^{-2\pi i j/2^b}|j\rangle.
+
+Adding a to this resource kicks back a phase. Conditional masking by the
+target occupation gives
+
+.. math::
+
+   |a\rangle|t\rangle|G_b\rangle|0\rangle
+   \longmapsto e^{2\pi i at/2^b}|a\rangle|t\rangle|G_b\rangle|0\rangle.
+
+This is R1 with angle ``2*pi*a/2**b`` on the target, preserving relative
+phases for superposed or entangled words and targets. It is not Rz with
+its additional word-dependent scalar phase. The all-ones word represents
+minus one grid step modulo a full turn.
+
+.. code-block:: python
+
+   from cudaq_algorithms.primitives import PhaseGradient
+
+   resource = PhaseGradient(3)
+   prepare = resource.prepare_kernel()
+   phase = resource.phase_kernel()
+   inverse = resource.phase_kernel(adjoint=True)
+   undo = resource.unprepare_kernel()
+
+Mint these kernels on the host and call them inside a caller kernel:
+
+.. code-block:: text
+
+   prepare(gradient: qview)
+   phase(word: qview, target: qubit, gradient: qview, scratch: qview)
+   inverse(word: qview, target: qubit, gradient: qview, scratch: qview)
+   undo(gradient: qview)
+
+Word and gradient each have b qubits; scratch has ``resource.num_scratch``
+clean qubits (b+1). Every operand must be disjoint and have its declared
+width. These are caller preconditions, not runtime qview checks. A phase
+preserves the gradient only on its prepared resource state. Prepare it once,
+reuse it across phase applications, then optionally unprepare it to zero.
+The inverse uses hand-written subtraction; use it instead of wrapping the
+CDKM composition in ``cudaq.adjoint``.
+
+``phase_toffoli_count`` is ``4*b-2`` logical Toffolis per phase, in either
+direction: 2b for masking/unmasking and ``2*b-2`` for the CDKM adder.
+Preparation and unpreparation each use b H and b dyadic R1 gates. Their
+fault-tolerant synthesis, word lookup, and surrounding algorithm costs are
+separate. This count describes the implemented coherent adder, without a
+measurement-assisted-uncomputation assumption. The ideal finite-word phase
+has no additional approximation; angle quantization and resource/gate
+synthesis errors need their own budgets in an application.
+
+The :ref:`QROM composition example
+<examples_rst/primitives:Reusable phase-gradient arithmetic>` loads a word,
+uses the same resource twice, and unlooks up the word. Its independent
+complex-amplitude reference checks the selected phase and all workspace.
+
 Coherent table lookup with QROM
 -------------------------------
 

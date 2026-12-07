@@ -18,6 +18,7 @@ selector remains the entry point for protocol/provider questions.
 | Operation / object | Family selector |
 | --- | --- |
 | Prepare states; [inject a preparation kernel into a consumer](state-preparation/injection-contract.md); construct [excitation pools](state-preparation/operator-pools.md); estimate preparation resources | [State preparation](state-preparation/state-preparation.md) |
+| Apply [quantum-word phases through a reusable phase-gradient resource](primitives/primitives-phase-gradient.md), with explicit scratch and arithmetic costs | [Circuit primitives](primitives/primitives.md) |
 | Encode a Pauli-sum operator in a zero-flagged unitary block with [PauliLCU](block-encoding/pauli-lcu.md); use or implement the shared `BlockEncoding` protocol and custom providers | [Block encoding](block-encoding/block-encoding.md) |
 | Apply a [qubitization walk / Walk.kernel](qubitization/qubitization-walk.md) or measure [Chebyshev moments / Walk.moment](qubitization/qubitization-moments.md) | [Qubitization](qubitization/qubitization.md) |
 | Apply [QSP/QSVT phase sequences](qsvt/qsvt-sequence.md) to an encoded spectrum or [recover real-time evolution](qsvt/qsvt-recovery.md) from cosine/sine blocks | [QSVT](qsvt/qsvt.md) |

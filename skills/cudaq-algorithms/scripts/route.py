@@ -24,6 +24,8 @@ REFS = Path(__file__).resolve().parent.parent / "references"
 # "adjoint" are too generic; qft routes only next to add/constant/phase/iqft.
 _QFT_ARITHMETIC = r"\biqft\b|\bqft\b.*(add|constant|phase)|(add|constant|phase).*\bqft\b"
 PRIMITIVES_LEAVES = [  # (regex, focused record); the front door is added too
+    (r"phasegradient|phase[ _-]gradient|catalytic (?:phase|fourier)",
+     "primitives/primitives-phase-gradient.md"),
     (r"\bqrom\b|qroam|lookup table|table lookup|select.swap",
      "primitives/primitives-qrom.md"),
     (r"unary.iteration|unaryiterationkernels|select walk",
@@ -35,7 +37,7 @@ PRIMITIVES_LEAVES = [  # (regex, focused record); the front door is added too
 ]
 PRIMITIVES_PATTERN = "|".join([r"\bprimitives\b|toffoli.count"] +
                               [pattern for pattern, _ in PRIMITIVES_LEAVES])
-PRIMITIVES_NAMED = r"\bqrom\b|qroam|unary.iteration|select.swap|alias.?sampl|comparator|\badders?\b|ripple.carry|draper|cuccaro|cdkm"
+PRIMITIVES_NAMED = r"\bqrom\b|qroam|unary.iteration|select.swap|alias.?sampl|comparator|\badders?\b|ripple.carry|draper|cuccaro|cdkm|phasegradient|phase[ _-]gradient|catalytic (?:phase|fourier)"
 
 # One row per family: (record path relative to references/, keyword regex over
 # the lowercased request, named-method regex or None). The keyword regex selects

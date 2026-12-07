@@ -45,6 +45,14 @@ establish a tested combination.
 Paths under `docs/sphinx/examples/python/` are examples, not installed public
 providers. In particular, double-factorized block encodings are example-only.
 
+`cudaq_algorithms.primitives.PhaseGradient` is defined in
+`python/cudaq_algorithms/primitives/_phase_gradient.py`. Its independent
+joint-state, reuse, QROM-composition and compiler-price checks are in
+`tests/python/test_phase_gradient.py`; the runnable example is
+`docs/sphinx/examples/python/phase_gradient.py`. Register/resource contracts
+are documented in `guide/primitives.rst` and the focused
+[phase-gradient record](primitives/primitives-phase-gradient.md).
+
 ## Freshness check
 
 Inspect the selected public symbols and authoritative tests in the current

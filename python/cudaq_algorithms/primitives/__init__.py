@@ -41,6 +41,12 @@ priced by ``variant="auto"``, and the CDKM comparator — realizing a
 weighted index-register marginal exactly, up to a derived ``mu``-bit
 discretization bound.
 
+``PhaseGradient`` prepares a reusable Fourier resource and applies a phase
+from a quantum binary word through coherent modular arithmetic. Its phase
+kernel restores the word, prepared resource and clean scratch, and costs
+``4*b-2`` logical Toffolis for b-bit words. Resource preparation and its
+rotation-synthesis cost are separate from that per-use count.
+
 Composition: minted kernels are building blocks — call them from your
 own kernels, and wrap the whole composition in ``cudaq.control`` to
 obtain the controlled operation. This is the intended consumption model
@@ -69,11 +75,13 @@ from ._arithmetic import (add_constant, add_constant_qft, add_register,
                           subtract_constant, subtract_constant_qft,
                           subtract_register)
 from ._qrom import QROM
+from ._phase_gradient import PhaseGradient
 from ._unary_iteration import UnaryIterationKernels, unary_iteration_kernels
 
 __all__ = [
     "AliasSamplingPrepare",
     "QROM",
+    "PhaseGradient",
     "UnaryIterationKernels",
     "add_constant",
     "add_constant_qft",
