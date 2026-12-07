@@ -1,4 +1,7 @@
-# Catalytic quantum-word phase arithmetic
+# Phase-gradient arithmetic
+
+Apply a phase specified by a quantum register using reversible arithmetic and
+a reusable phase-gradient state.
 
 Operation + object: **apply a variable phase** from a **quantum binary word**.
 
@@ -52,7 +55,8 @@ Run `PYTHONPATH=python pytest -q tests/python/test_phase_gradient.py` and
 `PYTHONPATH=python python docs/sphinx/examples/python/phase_gradient.py`.
 Compare complete complex amplitudes against the diagonal exponential, without
 fitting a global phase. Cover every word at small widths, entangled targets,
-external controls, a reused catalyst, both inverses, QROM padding and scratch.
+external controls, a reused phase-gradient state, both inverses, QROM padding
+and scratch.
 Compiler checks pin the per-use Toffoli price and separate preparation gates.
 Tests use 1e-10 absolute state tolerance on the FP64 simulator. Record actual
 versions/target/commands with execution evidence; routing checks alone do not
